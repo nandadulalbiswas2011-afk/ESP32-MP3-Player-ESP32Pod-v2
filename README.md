@@ -11,14 +11,29 @@ A DIY audio player built with an original ESP32, a PCM5102A DAC over I2S, a micr
 * MicroSD card module
 * MicroSD card
 * 0.96-inch SSD1306 I2C OLED display (128x64)
-* 5 push buttons
+* 5 push button
 
 
-## Pin Wirings
+## Pin Mapping
 
-* **PCM5102A DAC:** `BCK` -> GPIO `26`, `LCK` -> GPIO `25`, `DIN` -> GPIO `22`
-* **0.96-inch SSD1306 OLED (I2C, address `0x3C`):** `SDA` -> GPIO `21`, `SCL` -> GPIO `19`
-* **5 Push Buttons (active LOW to `GND` with `INPUT_PULLUP`):** Previous -> GPIO `12`, Play/Pause -> GPIO `13`, Next -> GPIO `14`, Volume Down -> GPIO `27`, Volume Up -> GPIO `33`
+* **PCM5102A DAC (I2S):**
+  * `BCK` -> GPIO 26
+  * `LCK` -> GPIO 25
+  * `DIN` -> GPIO 22
+* **0.96-inch SSD1306 OLED (I2C, `0x3C`):**
+  * `SDA` -> GPIO 21
+  * `SCL` -> GPIO 19
+* **5 Push Buttons (wired to `GND` using internal pull-up resistors):**
+  * Previous Track -> GPIO 12
+  * Play / Pause -> GPIO 13
+  * Next Track -> GPIO 14
+  * Volume Down -> GPIO 27
+  * Volume Up -> GPIO 33
+* **MicroSD Card Module (SPI):**
+  * `CS` -> GPIO 5
+  * `SCK` -> GPIO 18
+  * `MOSI` -> GPIO 23
+  * `MISO` -> GPIO 35 (or GPIO 19 if using a separate I2C bus)
 
 
 ## Libraries
@@ -26,6 +41,7 @@ A DIY audio player built with an original ESP32, a PCM5102A DAC over I2S, a micr
 * `ESP32-audioI2S`
 * `Adafruit GFX Library`
 * `Adafruit SSD1306`
+
 
 ## Source Code
 
