@@ -16,24 +16,35 @@ A DIY audio player built with an original ESP32, a PCM5102A DAC over I2S, a micr
 
 ## Pin Mapping
 
-* **PCM5102A DAC (I2S):**
+* **PCM5102A DAC Board:**
+  * `VCC` -> ESP32 `3V3` (or `5V` per module silkscreen)
+  * `GND` -> ESP32 `GND`
   * `BCK` -> GPIO 26
-  * `LCK` -> GPIO 25
+  * `LRC` -> GPIO 25
   * `DIN` -> GPIO 22
+  * `SCK` -> `GND`
+  * `FLT` -> `GND`
+  * `DMP` -> `GND`
+  * `FMT` -> `GND`
 * **0.96-inch SSD1306 OLED (I2C, `0x3C`):**
+  * `VCC` -> ESP32 `3V3` (or `5V` per module silkscreen)
+  * `GND` -> ESP32 `GND`
   * `SDA` -> GPIO 21
   * `SCL` -> GPIO 19
-* **5 Push Buttons (wired to `GND` using internal pull-up resistors):**
+* **MicroSD Card Module (SPI):**
+  * `VCC` -> ESP32 `3V3` or `5V` (match your module's regulator rating)
+  * `GND` -> ESP32 `GND`
+  * `CS` -> GPIO 5
+  * `SCK` -> GPIO 18
+  * `MOSI` -> GPIO 23
+  * `MISO` -> GPIO 35 (or GPIO 19 when not sharing SCL)
+* **5 Push Buttons (one side to `GND` using `INPUT_PULLUP`, other side to GPIO):**
+  * Common Pin (all 5 buttons) -> ESP32 `GND`
   * Previous Track -> GPIO 12
   * Play / Pause -> GPIO 13
   * Next Track -> GPIO 14
   * Volume Down -> GPIO 27
   * Volume Up -> GPIO 33
-* **MicroSD Card Module (SPI):**
-  * `CS` -> GPIO 5
-  * `SCK` -> GPIO 18
-  * `MOSI` -> GPIO 23
-  * `MISO` -> GPIO 35 (or GPIO 19 if using a separate I2C bus)
 
 
 ## Libraries
