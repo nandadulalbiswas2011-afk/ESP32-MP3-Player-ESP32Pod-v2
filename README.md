@@ -53,8 +53,8 @@ A DIY audio player built with an original ESP32, a PCM5102A DAC over I2S, a micr
 * `Adafruit GFX Library`
 * `Adafruit SSD1306`
 
+## Source Code
 
-## source code
 #include <Arduino.h>
 #include <SPI.h>
 #include <SD.h>
@@ -63,33 +63,28 @@ A DIY audio player built with an original ESP32, a PCM5102A DAC over I2S, a micr
 #include <Adafruit_SSD1306.h>
 #include "Audio.h"
 
-// 0.96-inch SSD1306 OLED (128x64, I2C)
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
 #define OLED_RESET -1
 #define OLED_ADDR 0x3C
 #define OLED_SDA 21
-#define OLED_SCL 4   // Kept clear of VSPI MISO (19) and MOSI (23)
-Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
+#define OLED_SCL 4
 
-// SD card SPI pins (ESP32 default VSPI: SCK=18, MISO=19, MOSI=23)
 #define SD_CS 5
 
-// PCM5102A I2S pins on ESP32
 #define I2S_BCLK 26
 #define I2S_LRC  25
 #define I2S_DOUT 22
 
-// 5 Push button pins (wired to GND using INPUT_PULLUP)
 #define BTN_PREV     12
 #define BTN_PLAY     13
 #define BTN_NEXT     14
 #define BTN_VOL_DOWN 27
 #define BTN_VOL_UP   33
 
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
 Audio audio;
 
-// Local audio files on SD card
 const char* tracks[] = {
   "/track1.mp3",
   "/track2.flac",
@@ -98,7 +93,7 @@ const char* tracks[] = {
 const int TRACK_COUNT = sizeof(tracks) / sizeof(tracks[0]);
 
 int currentTrack = 0;
-int volumeLevel = 12; // 0 to 21
+int volumeLevel = 12;
 bool isPlaying = false;
 bool sdReady = false;
 
@@ -155,10 +150,6 @@ void playTrack(int index) {
   currentTrack = index;
   audio.stopSong();
   isPlaying = audio.connecttoFS(SD, tracks[currentTrack]);
-
-  if (!isPlaying) {
-    Serial.printf("Could not open %s\n", tracks[currentTrack]);
-  }
   updateDisplay();
 }
 
@@ -208,14 +199,10 @@ void setup() {
 
   Wire.begin(OLED_SDA, OLED_SCL);
   if (!display.begin(SSD1306_SWITCHCAPVCC, OLED_ADDR)) {
-    Serial.println("OLED init failed");
     while (true);
   }
 
   sdReady = SD.begin(SD_CS);
-  if (!sdReady) {
-    Serial.println("SD card init failed");
-  }
 
   audio.setPinout(I2S_BCLK, I2S_LRC, I2S_DOUT);
   audio.setVolume(volumeLevel);
